@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { blurPlaceholders } from "@/data/blur-placeholders";
 import { accentText, accentBg } from "@/lib/accent";
 
@@ -13,6 +15,7 @@ interface DonationCause {
   image: string;
   imageAlt: string;
   color: CauseColor;
+  href?: string;
 }
 
 const causes: DonationCause[] = [
@@ -22,6 +25,7 @@ const causes: DonationCause[] = [
     image: "/images/about-pg-imgs/stitch-a-uniform.jpeg",
     imageAlt: "Stitch-A-Uniform campaign — children receiving school uniforms",
     color: "primary",
+    href: "/programs/stitch-a-uniform",
   },
   {
     title: "Feed & Treat",
@@ -122,6 +126,15 @@ export default function DonationCauseGrid() {
               <p className="mt-2.5 text-sm leading-[1.65] text-gray-600 sm:text-[0.9375rem]">
                 {cause.desc}
               </p>
+              {cause.href ? (
+                <Link
+                  href={cause.href}
+                  className={`mx-auto mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-all duration-200 hover:gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${styles.title}`}
+                >
+                  See the campaign
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              ) : null}
             </div>
           </motion.article>
         );

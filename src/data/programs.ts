@@ -25,6 +25,8 @@ export interface Program {
   color: ProgramColor;
   features: string[];
   category: string;
+  /** Optional dedicated page for programs with their own campaign. */
+  detailHref?: string;
   preview: ProgramPreview;
 }
 
@@ -44,6 +46,7 @@ export const programs: Program[] = [
       "School partnerships and distribution",
     ],
     category: "Education",
+    detailHref: "/programs/stitch-a-uniform",
     preview: {
       image: "/images/IMG_1453.jpg",
       description:

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import ImpactStats from "@/components/home/ImpactStats";
+import CampaignTeaser from "@/components/home/CampaignTeaser";
 import ProgramsPreview from "@/components/home/ProgramsPreview";
 import AboutPreview from "@/components/home/AboutPreview";
 import Testimonials from "@/components/home/Testimonials";
@@ -20,6 +21,7 @@ export default function HomePage() {
       <DonateCTAPopup />
       <Hero />
       <ImpactStats />
+      <CampaignTeaser />
       <ProgramsPreview />
       <AboutPreview />
       <Testimonials />

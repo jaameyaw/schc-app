@@ -16,6 +16,7 @@ export interface ProgramCardProps {
   color: "primary" | "teal";
   features: string[];
   category: string;
+  detailHref?: string;
   index?: number;
 }
 
@@ -28,6 +29,7 @@ export default function ProgramCard({
   color,
   features,
   category,
+  detailHref,
   index = 0,
 }: ProgramCardProps) {
   const isTeal = color === "teal";
@@ -153,17 +155,31 @@ export default function ProgramCard({
           accentCardHover={accentCardHover}
         />
 
-        <Link
-          href="/volunteer"
-          className={`inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-[0.9rem] font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:gap-3 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${ctaBg} ${
-            isTeal
-              ? "focus-visible:ring-teal"
-              : "focus-visible:ring-primary"
-          }`}
-        >
-          Get involved
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/volunteer"
+            className={`inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-[0.9rem] font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:gap-3 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${ctaBg} ${
+              isTeal
+                ? "focus-visible:ring-teal"
+                : "focus-visible:ring-primary"
+            }`}
+          >
+            Get involved
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Link>
+          {detailHref ? (
+            <Link
+              href={detailHref}
+              className={`inline-flex w-fit items-center gap-2 rounded-full border-2 px-5 py-2 text-[0.9rem] font-semibold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${accentText} ${
+                isTeal
+                  ? "border-teal/40 hover:border-teal hover:bg-teal/5 focus-visible:ring-teal"
+                  : "border-primary/40 hover:border-primary hover:bg-primary/5 focus-visible:ring-primary"
+              }`}
+            >
+              See the campaign
+            </Link>
+          ) : null}
+        </div>
       </div>
     </motion.article>
   );
